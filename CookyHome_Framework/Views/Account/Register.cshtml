@@ -1,0 +1,84 @@
+﻿@model CookyHome_Framework.Models.User
+@{
+    ViewBag.Title = "Đăng Ký";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .pinterest-card {
+        max-width: 480px;
+        margin: 50px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 32px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .pinterest-logo {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    .pinterest-input {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+        border: 2px solid #ddd;
+        border-radius: 16px;
+        font-size: 16px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+        .pinterest-input:focus {
+            border-color: #0074e8;
+        }
+
+    .pinterest-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #e60023;
+        color: white;
+        border: none;
+        border-radius: 24px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+        .pinterest-btn:hover {
+            background-color: #ad081b;
+        }
+</style>
+
+<div class="pinterest-card">
+    <div class="pinterest-logo">🍳</div> <h2 style="margin-bottom: 5px;">Chào mừng bạn đến với CookyHome</h2>
+    <p style="color: #666; margin-bottom: 30px;">Tìm những ý tưởng mới để thử</p>
+
+    @if (ViewBag.Error != null)
+    {
+        <div style="color: red; margin-bottom: 15px;">@ViewBag.Error</div>
+    }
+
+    @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <label style="float: left; font-size: 14px; margin-left: 5px;">Email</label>
+        @Html.TextBoxFor(m => m.Username, new { @class = "pinterest-input", placeholder = "Email", type = "email", required = "required" })
+
+        <label style="float: left; font-size: 14px; margin-left: 5px;">Mật khẩu</label>
+        @Html.PasswordFor(m => m.Password, new { @class = "pinterest-input", placeholder = "Tạo mật khẩu", required = "required" })
+
+        <label style="float: left; font-size: 14px; margin-left: 5px;">Ngày sinh</label>
+        @Html.TextBoxFor(m => m.BirthDate, "{0:yyyy-MM-dd}", new { @class = "pinterest-input", type = "date" })
+
+        <button type="submit" class="pinterest-btn">Tiếp tục</button>
+    }
+
+    <p style="margin-top: 20px; font-size: 14px;">
+        Bạn đã là thành viên? <a href="@Url.Action("Login", "Account")" style="color: #333; font-weight: bold;">Đăng nhập</a>
+    </p>
+</div>

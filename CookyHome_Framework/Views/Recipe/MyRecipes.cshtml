@@ -1,0 +1,43 @@
+﻿@model IEnumerable<CookyHome_Framework.Models.RecipeViewModel>
+
+@{
+    ViewBag.Title = "Bộ sưu tập của tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container" style="padding-top: 30px;">
+
+    <div style="text-align: center; margin-bottom: 40px;">
+        <div style="font-size: 50px;">❤️</div>
+        <h2 class="section-title">Món ngon đã lưu</h2>
+        <p>Danh sách các công thức yêu thích của bạn</p>
+    </div>
+
+    @if (Model.Count() == 0)
+    {
+        <p style="text-align: center; color: #888;">Bạn chưa lưu món nào cả. Hãy đi thả tim nhé! 😉</p>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="@Url.Action("Browse", "Recipe")" class="btn-cta">Đi Khám Phá Ngay</a>
+        </div>
+    }
+    else
+    {
+        <div class="grid-cards">
+            @foreach (var recipe in Model)
+            {
+                <article class="card">
+                    <div class="card-media">
+                        <img src="@Url.Content(recipe.ImageUrl)" alt="@recipe.Title" />
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">@recipe.Title</h3>
+                        <div class="meta">
+                            <span>@recipe.Author</span> • <span>@(recipe.PrepMinutes + recipe.CookMinutes) phút</span>
+                        </div>
+                        <a href="@Url.Action("Details", "Recipe", new { id = recipe.Id })" class="btn-sm">Xem lại</a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</div>

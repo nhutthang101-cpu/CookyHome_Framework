@@ -1,0 +1,41 @@
+﻿@model IEnumerable<CookyHome_Framework.Models.RecipeViewModel>
+
+@{
+    ViewBag.Title = "Kết quả tìm kiếm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="container section-container" style="padding-top: 30px;">
+
+    <h2 class="section-title">Kết quả tìm kiếm cho: "<span style="color: var(--accent);">@ViewBag.Keyword</span>"</h2>
+
+    @if (Model.Count() == 0)
+    {
+        <p style="font-size: 18px; color: #666; margin-top: 20px;">
+            Rất tiếc, không tìm thấy món nào phù hợp với từ khóa này.
+        </p>
+        <a href="@Url.Action("Browse", "Recipe")" class="btn-cta" style="margin-top: 20px; text-decoration: none;">← Quay lại Khám phá</a>
+    }
+    else
+    {
+        <div class="grid-cards">
+            @foreach (var recipe in Model)
+            {
+                <article class="card">
+                    <div class="card-media">
+                        <img src="@Url.Content(recipe.ImageUrl)" alt="@recipe.Title" />
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">@recipe.Title</h3>
+                        <p class="card-excerpt">@recipe.Excerpt</p>
+                        <div class="meta">
+                            <span>@recipe.Author</span> • <span>@(recipe.PrepMinutes + recipe.CookMinutes) phút</span>
+                        </div>
+                        <a href="@Url.Action("Details", "Recipe", new { id = recipe.Id })" class="btn-sm">Xem chi tiết</a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+
+</section>

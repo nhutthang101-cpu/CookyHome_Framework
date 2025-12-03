@@ -1,0 +1,107 @@
+﻿@model IEnumerable<CookyHome_Framework.Models.RecipeViewModel>
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="ad-poster-left" style="position: absolute; top: 120px; right: 50%; margin-right: 570px; width: 300px; z-index: 100;">
+    <a href="#"><img src="@Url.Content("~/anh/poster_trai.jpg")" alt="Quảng cáo bên trái" style="width: 100%; border-radius: 8px;" /></a>
+</div>
+
+<div class="ad-poster-right" style="position: absolute; top: 120px; left: 50%; margin-left: 570px; width: 300px; z-index: 100;">
+    <a href="#"><img src="@Url.Content("~/anh/poster_phai.jpg")" alt="Quảng cáo bên phải" style="width: 100%; border-radius: 8px;" /></a>
+</div>
+
+<style>
+    .hero-image {
+        width: 100%;
+        height: 320px;
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .slider-track {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.8s ease-in-out;
+    }
+
+    .slide-item {
+        width: 100%;
+        height: 100%;
+        flex-shrink: 0;
+        display: block;
+    }
+
+        .slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+</style>
+
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-left">
+            <h1>Những công thức đáng để thử tuần này</h1>
+            <p class="lead">Cập nhật món ngon, nhanh gọn, hợp mọi buổi ăn.</p>
+            <a href="@Url.Action("Browse", "Recipe")" class="btn-cta">
+                Xem công thức nổi bật
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <div class="slider-track" id="sliderTrack">
+                @foreach (var item in Model.Take(3))
+                {
+                    <a href="@Url.Action("Details", "Recipe", new { id = item.Id })" class="slide-item">
+                        <img src="@Url.Content(item.ImageUrl)" alt="@item.Title" />
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container section-list">
+    <h2 class="section-title">Công thức phổ biến</h2>
+    <div class="grid-cards">
+        @foreach (var r in Model)
+        {
+            <article class="card">
+                <div class="card-media">
+                    <img src="@Url.Content(r.ImageUrl)" alt="@r.Title" />
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">@r.Title</h3>
+                    <p class="card-excerpt">@r.Excerpt</p>
+                    <div class="meta">
+                        <span>@r.Author</span> • <span>@(r.PrepMinutes + r.CookMinutes) phút</span>
+                    </div>
+                    <a href="@Url.Action("Details", "Recipe", new { id = r.Id })" class="btn-sm">Xem chi tiết</a>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const track = document.getElementById('sliderTrack');
+        const slides = document.querySelectorAll('.slide-item');
+        let index = 0;
+
+        if (slides.length > 0) {
+            setInterval(() => {
+                index++;
+                if (index >= slides.length) {
+                    index = 0;
+                }
+                track.style.transform = `translateX(-${index * 100}%)`;
+            }, 5000);
+        }
+    });
+</script>

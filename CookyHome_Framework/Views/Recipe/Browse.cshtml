@@ -1,0 +1,104 @@
+﻿@model CookyHome_Framework.Models.BrowseViewModel
+
+@{
+    ViewBag.Title = "Khám phá công thức";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var categories = ViewBag.Categories as List<string>;
+}
+
+<style>
+    .keyword-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    .keyword-card {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        text-decoration: none;
+        color: white;
+    }
+
+        .keyword-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .keyword-card .keyword-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 8px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .keyword-card:hover {
+            opacity: 0.8;
+        }
+</style>
+
+<section class="container section-container">
+    <h2>Từ Khóa Thịnh Hành</h2>
+    <div class="keyword-grid">
+        @foreach (var keyword in Model.Keywords)
+        {
+            <a href="@Url.Action("Search", "Recipe", new { keyword = keyword.SearchTerm })" class="keyword-card">
+                <img src="@Url.Content(keyword.ImageUrl)" alt="@keyword.Name" />
+                <div class="keyword-name">
+                    @keyword.Name
+                </div>
+            </a>
+        }
+    </div>
+
+    <div style="padding: 20px 0; text-align: center; background-color: #f8f8f8; border-radius: 12px; margin-top: 20px; margin-bottom: 20px;">
+        @using (Html.BeginForm("Search", "Recipe", FormMethod.Get))
+        {
+            <input type="text" name="keyword" placeholder="Tìm công thức, nguyên liệu..." style="width: 60%; padding: 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 8px;" />
+            <input type="submit" value="Tìm kiếm" class="btn-cta" style="border: none; margin-left: 8px;" />
+        }
+    </div>
+
+    <div class="canva-filter-container">
+        <a href="@Url.Action("Browse", "Recipe")" class="canva-chip @(ViewBag.CurrentCategory == null ? "active" : "")">
+            ✨ Tất cả
+        </a>
+
+        @if (categories != null)
+        {
+            foreach (var cat in categories)
+            {
+                <a href="@Url.Action("Browse", "Recipe", new { category = cat })" class="canva-chip @(ViewBag.CurrentCategory == cat ? "active" : "")">
+                    @cat
+                </a>
+            }
+        }
+    </div>
+
+    <h2 class="section-title">Danh sách món ăn</h2>
+    <div class="grid-cards">
+        @foreach (var recipe in Model.Recipes)
+        {
+            <article class="card">
+                <div class="card-media">
+                    <img src="@Url.Content(recipe.ImageUrl)" alt="@recipe.Title" />
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">@recipe.Title</h3>
+                    <p class="card-excerpt">@recipe.Excerpt</p>
+                    <div class="meta">
+                        <span>@recipe.Author</span> • <span>@(recipe.PrepMinutes + recipe.CookMinutes) phút</span>
+                    </div>
+                    <a href="@Url.Action("Details", "Recipe", new { id = recipe.Id })" class="btn-sm">Xem chi tiết</a>
+                </div>
+            </article>
+        }
+    </div>
+</section>

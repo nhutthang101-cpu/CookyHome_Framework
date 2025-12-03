@@ -1,0 +1,178 @@
+﻿@model CookyHome_Framework.Models.Recipe
+
+@{
+    ViewBag.Title = Model.Title;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .recipe-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        background-color: #fff;
+        border-radius: 20px;
+    }
+
+    .recipe-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .recipe-title {
+        font-size: 36px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .recipe-author {
+        color: #666;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .recipe-image-frame {
+        width: 100%;
+        height: 450px;
+        overflow: hidden;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+        .recipe-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .recipe-desc {
+        margin-top: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #555;
+        font-style: italic;
+        text-align: center;
+        padding: 0 40px;
+    }
+
+    .cookpad-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 40px;
+        margin-top: 40px;
+        border-top: 1px solid #eee;
+        padding-top: 40px;
+    }
+
+    .ingredients-box {
+        background-color: #fdfdfd;
+        border: 1px solid #eee;
+        border-radius: 15px;
+        padding: 25px;
+    }
+
+    .section-heading {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #ff6b35;
+        border-bottom: 2px solid #ff6b35;
+        padding-bottom: 5px;
+        display: inline-block;
+    }
+
+    .ingredient-text {
+        font-size: 16px;
+        line-height: 1.8;
+        white-space: pre-line;
+        color: #444;
+    }
+
+    .instruction-text {
+        font-size: 17px;
+        line-height: 1.8;
+        white-space: pre-line;
+        color: #333;
+    }
+
+    @@media (max-width: 768px) {
+        .cookpad-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .recipe-image-frame {
+            height: 250px;
+        }
+    }
+</style>
+
+<div class="recipe-container">
+
+    <div class="recipe-header">
+        <h1 class="recipe-title">@Model.Title</h1>
+
+        <div class="recipe-author">
+            Công thức bởi: <strong style="color: #ff6b35;">@Model.Author</strong>
+            &bull; <span>⏱️ Chuẩn bị: @Model.PrepMinutes p</span>
+            &bull; <span>🔥 Nấu: @Model.CookMinutes p</span>
+        </div>
+
+        <div class="recipe-image-frame">
+            <img src="@Url.Content(Model.ImageUrl)" alt="@Model.Title" />
+        </div>
+
+        <p class="recipe-desc">"@Model.Excerpt"</p>
+
+        <div style="margin-top: 20px; margin-bottom: 20px;">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div style="background: #d4edda; color: #155724; padding: 10px; margin-bottom: 10px; border-radius: 10px; display: inline-block;">
+                    @TempData["SuccessMessage"]
+                </div>
+                <br />
+            }
+
+            <a href="@Url.Action("SaveRecipe", "Recipe", new { id = Model.Id })" class="insta-heart-btn" title="Lưu công thức">
+                ❤️
+            </a>
+        </div>
+    </div>
+
+    <div class="cookpad-grid">
+
+        <div class="col-left">
+            <h3 class="section-heading">Nguyên liệu</h3>
+            <div class="ingredients-box">
+                @if (string.IsNullOrEmpty(Model.Ingredients))
+                {
+                    <p style="color: #999; font-style: italic;">(Chưa cập nhật nguyên liệu...)</p>
+                }
+                else
+                {
+                    <div class="ingredient-text">@Model.Ingredients</div>
+                }
+            </div>
+        </div>
+
+        <div class="col-right">
+            <h3 class="section-heading">Cách làm</h3>
+            <div class="instructions-box">
+                @if (string.IsNullOrEmpty(Model.Instructions))
+                {
+                    <p style="color: #999; font-style: italic;">(Chưa cập nhật cách làm...)</p>
+                }
+                else
+                {
+                    <div class="instruction-text">@Model.Instructions</div>
+                }
+            </div>
+        </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 50px;">
+        <a href="@Url.Action("Browse", "Recipe")" class="btn-cta" style="text-decoration: none;">← Xem các món khác</a>
+    </div>
+
+</div>

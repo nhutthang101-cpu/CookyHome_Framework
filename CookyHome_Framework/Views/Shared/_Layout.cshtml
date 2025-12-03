@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - CookyHome</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/site.css")" rel="stylesheet" />
+    @RenderSection("styles", required: false)
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <a href="/" class="logo">🍳 <strong>CookyHome</strong></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="/">Trang chủ</a>
+                <a href="@Url.Action("Browse", "Recipe")">Món ăn</a>
+                <a href="#" class="open-contact-modal">Liên hệ</a>
+            </nav>
+
+            <div class="account-area">
+                @if (Session["Usernme"a] == null)
+                {
+                    <a href="@Url.Action("Login", "Account")" class="btn-login">Đăng nhập</a>
+                    <a href="@Url.Action("Register", "Account")" class="btn-signup">Đăng ký</a>
+                }
+                else
+                {
+                    <div class="user-menu-container">
+                        <div class="user-avatar">
+                            <span>@Session["Username"].ToString().Substring(0, 1).ToUpper()</span>
+                        </div>
+
+                        <div class="user-dropdown">
+                            <div style="padding: 10px; border-bottom: 1px solid #eee; color: #888; font-size: 13px;">
+                                Xin chào, <strong>@Session["Username"]</strong>
+                            </div>
+                            <a href="@Url.Action("MyRecipes", "Recipe")">❤️ Món đã lưu</a>
+                            <a href="@Url.Action("Logout", "Account")">👋 Đăng xuất</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <div class="sovereignty-banner">
+        ★ Hoàng Sa & Trường Sa là của Việt Nam!
+    </div>
+
+    <div class="modal-overlay" id="contact-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2 class="section-title">Liên hệ với chúng tôi</h2>
+            <div style="font-size: 16px; line-height: 1.8;">
+                <p>Nếu bạn có câu hỏi, góp ý, hoặc hợp tác, xin vui lòng gửi email cho chúng tôi.</p>
+                <p>
+                    <strong>Email hỗ trợ:</strong><br>
+                    <a href="mailto:lienhe@cookyhome.com" style="color: var(--accent);">lienhe@cookyhome.com</a>
+                </p>
+                <p>
+                    <strong>Điện thoại:</strong><br>
+                    0909.123.456
+                </p>
+                <p>
+                    <strong>Địa chỉ:</strong><br>
+                    123 Đường Phan Văn Trị, P.10, Gò Vấp, TP.HCM
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>🍳 <strong>CookyHome</strong></h3>
+                    <p>Cập nhật món ngon, nhanh gọn, hợp mọi buổi ăn. Chia sẻ công thức từ các MasterChef Việt Nam.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Liên kết nhanh</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">Trang chủ</a></li>
+                        <li><a href="@Url.Action("Browse", "Recipe")">Món ăn</a></li>
+                        <li><a href="#" class="open-contact-modal">Liên hệ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                © 2025 CookyHome
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var modal = $('#contact-modal');
+            $('.open-contact-modal').on('click', function (e) {
+                e.preventDefault();
+                modal.fadeIn(200);
+            });
+            $('.modal-close').on('click', function () {
+                modal.fadeOut(200);
+            });
+            modal.on('click', function (e) {
+                if (e.target === this) {
+                    modal.fadeOut(200);
+                }
+            });
+        });
+    </script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

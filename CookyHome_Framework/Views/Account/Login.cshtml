@@ -1,0 +1,88 @@
+﻿@{
+    ViewBag.Title = "Đăng Nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .pinterest-card {
+        max-width: 480px;
+        margin: 50px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 32px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .pinterest-logo {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    .pinterest-input {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+        border: 2px solid #ddd;
+        border-radius: 16px;
+        font-size: 16px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+        .pinterest-input:focus {
+            border-color: #0074e8;
+        }
+
+    .pinterest-btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #e60023;
+        color: white;
+        border: none;
+        border-radius: 24px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+        .pinterest-btn:hover {
+            background-color: #ad081b;
+        }
+</style>
+
+<div class="pinterest-card">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div style="background-color: #d4edda; color: #155724; padding: 10px; border-radius: 10px; margin-bottom: 20px;">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="pinterest-logo">🍳</div>
+    <h2 style="margin-bottom: 30px;">Chào mừng bạn quay lại</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div style="color: red; margin-bottom: 15px;">@ViewBag.Error</div>
+    }
+
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <label style="float: left; font-size: 14px; margin-left: 5px;">Email</label>
+        <input type="text" name="username" class="pinterest-input" placeholder="Email" required />
+
+        <label style="float: left; font-size: 14px; margin-left: 5px;">Mật khẩu</label>
+        <input type="password" name="password" class="pinterest-input" placeholder="Mật khẩu" required />
+
+        <button type="submit" class="pinterest-btn">Đăng nhập</button>
+    }
+
+    <p style="margin-top: 20px; font-size: 14px;">
+        Chưa có tài khoản? <a href="@Url.Action("Register", "Account")" style="color: #333; font-weight: bold;">Đăng ký</a>
+    </p>
+</div>
